@@ -13,6 +13,6 @@ rule fastp_trim:
     shell:
         """
         mkdir -p results/fastp/
-        fastp -i {input.fq1} -I {input.fq2} -o {output.clean_r1} -O {output.clean_r2} --threads {threads} \
+        fastp -i {input.fq1} -I {input.fq2} -o {output.clean_r1} -O {output.clean_r2} --thread {threads} \
         -e 20 -2 --correction --html results/fastp/{wildcards.sample}_report.html
 	    """
