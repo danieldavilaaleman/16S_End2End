@@ -6,7 +6,11 @@ rule phyloseq:
     output:
         alpha_plot = "results/phyloseq/alpha_plot.png",
         beta_plot = "results/phyloseq/beta_plot.png",
-        ps_object = "results/phyloseq/ps_object.rds"
+        ps_object = "results/phyloseq/ps_object.rds",
+        asv_table_maaslin = "results/phyloseq/ASVs_table.rds",
+        metadata_maaslin = "results/phyloseq/Metadata_table.rds",
+        taxonomy_maaslin = "results/phyloseq/Taxonomy_table.rds"
+
     params:
         plot_richness_x_axis = config["phyloseq"]["plot_richness_x_axis"],
         plot_richness_measures = config["phyloseq"]["alpha_measures"],
