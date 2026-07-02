@@ -8,8 +8,16 @@ theme_set(theme_classic())
 asvs <- snakemake@input[["asv_table_rds"]]
 metadata <- snakemake@input[["metadata"]]
 taxonomy_table <- snakemake@input[["taxonomy_rds"]]
+
+# Define Snakemake output files
+
 ps_object <- snakemake@output[["ps_object"]]
 alpha_plot_path <- snakemake@output[["alpha_plot"]]
+output_asv_table <- snakemake@output[["asv_table_maaslin"]]
+metadata_output <- snakemake@output[["metadata_maaslin"]]
+taxonomy_output <- snakemake@output[["taxonomy_maaslin"]]
+
+# Define Snakemake parameters
 alpha_x_axis <- snakemake@params[["plot_richness_x_axis"]]
 richness_measures <- snakemake@params[["plot_richness_measures"]]
 richness_color <- snakemake@params[["plot_richness_color"]]
@@ -55,6 +63,7 @@ dev.off()
 saveRDS(ps, ps_object)
 
 
+
 ## Beta - diversity
 # Transform data to proportions as appropiate for Bray-Curtis distances
 
@@ -83,12 +92,11 @@ print(c)
 dev.off()
 
 
+# Save files for MaAsLin3
+asv_table_maaslin <- data.frame(ps.prop@otu_table)
+metadata_maaslin <- data.frame(ps.prop@sam_data)
+taxonomy_maaslin <- data.frame(ps.prop@tax_table)
 
-
-
-
-
-
-
-
-
+saveRDS(asv_table_maaslin, output_asv_table)
+saveRDS(metadata_maaslin, metadata_output)
+saveRDS(taxonomy_maaslin, taxonomy_output)
