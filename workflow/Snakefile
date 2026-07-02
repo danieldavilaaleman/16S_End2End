@@ -1,5 +1,5 @@
-# Here is where you define the config file - read the sample sheet - define the list of sample names - include th eFastQC rule 
-configfile : "config/config.yaml"
+# Here is where you define the config file - read the sample sheet - define the list of sample names - include th e FastQC rule 
+configfile: "config/config.yaml"
 
 import pandas as pd
 
@@ -11,11 +11,19 @@ SAMPLES = samples.index.tolist() # This converts the pandas index (sample names)
 
 # Include rule files
 include: "rules/fastqc.smk"
+include: "rules/fastp.smk"
+include: "rules/dada2.smk"
+include: "rules/phyloseq.smk"
+include: "rules/maaslin3.smk"
+
 
 # Final rule
 rule all:
 	input:
 		expand("results/fastqc/raw/{sample}_R1_fastqc.html", sample=SAMPLES),
 		expand("results/fastqc/raw/{sample}_R2_fastqc.html", sample=SAMPLES),
-		expand("results/fastqc/raw/{sample}_R1_fastqc.html", sample=SAMPLES),
-		expand("results/fastqc/raw/{sample}_R2_fastqc.html", sample=SAMPLES)
+		expand("results/fastp/{sample}_clean_R1.fastq.gz", sample=SAMPLES),
+		expand("results/fastp/{sample}_clean_R2.fastq.gz", sample=SAMPLES),
+		"results/dada2/asv_table.rds",
+		"results/phyloseq/ps_object.rds",
+		"results/maaslin/significant_results.tsv"
